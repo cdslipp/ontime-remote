@@ -9,9 +9,14 @@ import SwiftUI
 
 @main
 struct ontime_remote_Watch_AppApp: App {
+
+    // Activate WCSession as early as possible
+    @StateObject private var session = WatchSessionManager.shared
+
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environmentObject(session)
         }
     }
 }

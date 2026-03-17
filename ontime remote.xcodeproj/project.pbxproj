@@ -680,7 +680,9 @@
 				DEVELOPMENT_TEAM = MHQVK3SZ87;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "ontime-remote-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "ontime remote";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Ontime Remote connects to an Ontime server on your\n   local network to display and control event timers.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
@@ -712,7 +714,9 @@
 				DEVELOPMENT_TEAM = MHQVK3SZ87;
 				ENABLE_PREVIEWS = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = "ontime-remote-Info.plist";
 				INFOPLIST_KEY_CFBundleDisplayName = "ontime remote";
+				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "Ontime Remote connects to an Ontime server on your\n   local network to display and control event timers.";
 				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
 				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
