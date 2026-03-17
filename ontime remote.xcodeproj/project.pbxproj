@@ -1,0 +1,966 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 77;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		F2B810E02F68FF6F00465828 /* ontime remote Watch App.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = F2B810DF2F68FF6F00465828 /* ontime remote Watch App.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		F2B810CA2F68FF6F00465828 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F2B810B12F68FF6C00465828 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F2B810B82F68FF6C00465828;
+			remoteInfo = "ontime remote";
+		};
+		F2B810D42F68FF6F00465828 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F2B810B12F68FF6C00465828 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F2B810B82F68FF6C00465828;
+			remoteInfo = "ontime remote";
+		};
+		F2B810E12F68FF6F00465828 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F2B810B12F68FF6C00465828 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F2B810DE2F68FF6F00465828;
+			remoteInfo = "ontime remote Watch App";
+		};
+		F2B810F22F68FF6F00465828 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F2B810B12F68FF6C00465828 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F2B810DE2F68FF6F00465828;
+			remoteInfo = "ontime remote Watch App";
+		};
+		F2B810FC2F68FF6F00465828 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F2B810B12F68FF6C00465828 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = F2B810DE2F68FF6F00465828;
+			remoteInfo = "ontime remote Watch App";
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		F2B811082F68FF6F00465828 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				F2B810E02F68FF6F00465828 /* ontime remote Watch App.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		F2B810B92F68FF6C00465828 /* ontime remote.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ontime remote.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		F2B810C92F68FF6F00465828 /* ontime remoteTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "ontime remoteTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		F2B810D32F68FF6F00465828 /* ontime remoteUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "ontime remoteUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		F2B810DF2F68FF6F00465828 /* ontime remote Watch App.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = "ontime remote Watch App.app"; sourceTree = BUILT_PRODUCTS_DIR; };
+		F2B810F12F68FF6F00465828 /* ontime remote Watch AppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "ontime remote Watch AppTests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+		F2B810FB2F68FF6F00465828 /* ontime remote Watch AppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = "ontime remote Watch AppUITests.xctest"; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		F2B810BB2F68FF6C00465828 /* ontime remote */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "ontime remote";
+			sourceTree = "<group>";
+		};
+		F2B810CC2F68FF6F00465828 /* ontime remoteTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "ontime remoteTests";
+			sourceTree = "<group>";
+		};
+		F2B810D62F68FF6F00465828 /* ontime remoteUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "ontime remoteUITests";
+			sourceTree = "<group>";
+		};
+		F2B810E32F68FF6F00465828 /* ontime remote Watch App */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "ontime remote Watch App";
+			sourceTree = "<group>";
+		};
+		F2B810F42F68FF6F00465828 /* ontime remote Watch AppTests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "ontime remote Watch AppTests";
+			sourceTree = "<group>";
+		};
+		F2B810FE2F68FF6F00465828 /* ontime remote Watch AppUITests */ = {
+			isa = PBXFileSystemSynchronizedRootGroup;
+			path = "ontime remote Watch AppUITests";
+			sourceTree = "<group>";
+		};
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		F2B810B62F68FF6C00465828 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2B810C62F68FF6F00465828 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2B810D02F68FF6F00465828 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2B810DC2F68FF6F00465828 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2B810EE2F68FF6F00465828 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2B810F82F68FF6F00465828 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		F2B810B02F68FF6C00465828 = {
+			isa = PBXGroup;
+			children = (
+				F2B810BB2F68FF6C00465828 /* ontime remote */,
+				F2B810CC2F68FF6F00465828 /* ontime remoteTests */,
+				F2B810D62F68FF6F00465828 /* ontime remoteUITests */,
+				F2B810E32F68FF6F00465828 /* ontime remote Watch App */,
+				F2B810F42F68FF6F00465828 /* ontime remote Watch AppTests */,
+				F2B810FE2F68FF6F00465828 /* ontime remote Watch AppUITests */,
+				F2B810BA2F68FF6C00465828 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		F2B810BA2F68FF6C00465828 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				F2B810B92F68FF6C00465828 /* ontime remote.app */,
+				F2B810C92F68FF6F00465828 /* ontime remoteTests.xctest */,
+				F2B810D32F68FF6F00465828 /* ontime remoteUITests.xctest */,
+				F2B810DF2F68FF6F00465828 /* ontime remote Watch App.app */,
+				F2B810F12F68FF6F00465828 /* ontime remote Watch AppTests.xctest */,
+				F2B810FB2F68FF6F00465828 /* ontime remote Watch AppUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		F2B810B82F68FF6C00465828 /* ontime remote */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F2B811092F68FF6F00465828 /* Build configuration list for PBXNativeTarget "ontime remote" */;
+			buildPhases = (
+				F2B810B52F68FF6C00465828 /* Sources */,
+				F2B810B62F68FF6C00465828 /* Frameworks */,
+				F2B810B72F68FF6C00465828 /* Resources */,
+				F2B811082F68FF6F00465828 /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F2B810E22F68FF6F00465828 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				F2B810BB2F68FF6C00465828 /* ontime remote */,
+			);
+			name = "ontime remote";
+			packageProductDependencies = (
+			);
+			productName = "ontime remote";
+			productReference = F2B810B92F68FF6C00465828 /* ontime remote.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F2B810C82F68FF6F00465828 /* ontime remoteTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F2B8110C2F68FF6F00465828 /* Build configuration list for PBXNativeTarget "ontime remoteTests" */;
+			buildPhases = (
+				F2B810C52F68FF6F00465828 /* Sources */,
+				F2B810C62F68FF6F00465828 /* Frameworks */,
+				F2B810C72F68FF6F00465828 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F2B810CB2F68FF6F00465828 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				F2B810CC2F68FF6F00465828 /* ontime remoteTests */,
+			);
+			name = "ontime remoteTests";
+			packageProductDependencies = (
+			);
+			productName = "ontime remoteTests";
+			productReference = F2B810C92F68FF6F00465828 /* ontime remoteTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		F2B810D22F68FF6F00465828 /* ontime remoteUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F2B8110F2F68FF6F00465828 /* Build configuration list for PBXNativeTarget "ontime remoteUITests" */;
+			buildPhases = (
+				F2B810CF2F68FF6F00465828 /* Sources */,
+				F2B810D02F68FF6F00465828 /* Frameworks */,
+				F2B810D12F68FF6F00465828 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F2B810D52F68FF6F00465828 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				F2B810D62F68FF6F00465828 /* ontime remoteUITests */,
+			);
+			name = "ontime remoteUITests";
+			packageProductDependencies = (
+			);
+			productName = "ontime remoteUITests";
+			productReference = F2B810D32F68FF6F00465828 /* ontime remoteUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+		F2B810DE2F68FF6F00465828 /* ontime remote Watch App */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F2B811052F68FF6F00465828 /* Build configuration list for PBXNativeTarget "ontime remote Watch App" */;
+			buildPhases = (
+				F2B810DB2F68FF6F00465828 /* Sources */,
+				F2B810DC2F68FF6F00465828 /* Frameworks */,
+				F2B810DD2F68FF6F00465828 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			fileSystemSynchronizedGroups = (
+				F2B810E32F68FF6F00465828 /* ontime remote Watch App */,
+			);
+			name = "ontime remote Watch App";
+			packageProductDependencies = (
+			);
+			productName = "ontime remote Watch App";
+			productReference = F2B810DF2F68FF6F00465828 /* ontime remote Watch App.app */;
+			productType = "com.apple.product-type.application";
+		};
+		F2B810F02F68FF6F00465828 /* ontime remote Watch AppTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F2B811122F68FF6F00465828 /* Build configuration list for PBXNativeTarget "ontime remote Watch AppTests" */;
+			buildPhases = (
+				F2B810ED2F68FF6F00465828 /* Sources */,
+				F2B810EE2F68FF6F00465828 /* Frameworks */,
+				F2B810EF2F68FF6F00465828 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F2B810F32F68FF6F00465828 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				F2B810F42F68FF6F00465828 /* ontime remote Watch AppTests */,
+			);
+			name = "ontime remote Watch AppTests";
+			packageProductDependencies = (
+			);
+			productName = "ontime remote Watch AppTests";
+			productReference = F2B810F12F68FF6F00465828 /* ontime remote Watch AppTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+		F2B810FA2F68FF6F00465828 /* ontime remote Watch AppUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = F2B811152F68FF6F00465828 /* Build configuration list for PBXNativeTarget "ontime remote Watch AppUITests" */;
+			buildPhases = (
+				F2B810F72F68FF6F00465828 /* Sources */,
+				F2B810F82F68FF6F00465828 /* Frameworks */,
+				F2B810F92F68FF6F00465828 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				F2B810FD2F68FF6F00465828 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				F2B810FE2F68FF6F00465828 /* ontime remote Watch AppUITests */,
+			);
+			name = "ontime remote Watch AppUITests";
+			packageProductDependencies = (
+			);
+			productName = "ontime remote Watch AppUITests";
+			productReference = F2B810FB2F68FF6F00465828 /* ontime remote Watch AppUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F2B810B12F68FF6C00465828 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1620;
+				LastUpgradeCheck = 1620;
+				TargetAttributes = {
+					F2B810B82F68FF6C00465828 = {
+						CreatedOnToolsVersion = 16.2;
+					};
+					F2B810C82F68FF6F00465828 = {
+						CreatedOnToolsVersion = 16.2;
+						TestTargetID = F2B810B82F68FF6C00465828;
+					};
+					F2B810D22F68FF6F00465828 = {
+						CreatedOnToolsVersion = 16.2;
+						TestTargetID = F2B810B82F68FF6C00465828;
+					};
+					F2B810DE2F68FF6F00465828 = {
+						CreatedOnToolsVersion = 16.2;
+					};
+					F2B810F02F68FF6F00465828 = {
+						CreatedOnToolsVersion = 16.2;
+						TestTargetID = F2B810DE2F68FF6F00465828;
+					};
+					F2B810FA2F68FF6F00465828 = {
+						CreatedOnToolsVersion = 16.2;
+						TestTargetID = F2B810DE2F68FF6F00465828;
+					};
+				};
+			};
+			buildConfigurationList = F2B810B42F68FF6C00465828 /* Build configuration list for PBXProject "ontime remote" */;
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = F2B810B02F68FF6C00465828;
+			minimizedProjectReferenceProxies = 1;
+			preferredProjectObjectVersion = 77;
+			productRefGroup = F2B810BA2F68FF6C00465828 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				F2B810B82F68FF6C00465828 /* ontime remote */,
+				F2B810C82F68FF6F00465828 /* ontime remoteTests */,
+				F2B810D22F68FF6F00465828 /* ontime remoteUITests */,
+				F2B810DE2F68FF6F00465828 /* ontime remote Watch App */,
+				F2B810F02F68FF6F00465828 /* ontime remote Watch AppTests */,
+				F2B810FA2F68FF6F00465828 /* ontime remote Watch AppUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		F2B810B72F68FF6C00465828 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2B810C72F68FF6F00465828 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2B810D12F68FF6F00465828 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2B810DD2F68FF6F00465828 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2B810EF2F68FF6F00465828 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2B810F92F68FF6F00465828 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		F2B810B52F68FF6C00465828 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2B810C52F68FF6F00465828 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2B810CF2F68FF6F00465828 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2B810DB2F68FF6F00465828 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2B810ED2F68FF6F00465828 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F2B810F72F68FF6F00465828 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		F2B810CB2F68FF6F00465828 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F2B810B82F68FF6C00465828 /* ontime remote */;
+			targetProxy = F2B810CA2F68FF6F00465828 /* PBXContainerItemProxy */;
+		};
+		F2B810D52F68FF6F00465828 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F2B810B82F68FF6C00465828 /* ontime remote */;
+			targetProxy = F2B810D42F68FF6F00465828 /* PBXContainerItemProxy */;
+		};
+		F2B810E22F68FF6F00465828 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F2B810DE2F68FF6F00465828 /* ontime remote Watch App */;
+			targetProxy = F2B810E12F68FF6F00465828 /* PBXContainerItemProxy */;
+		};
+		F2B810F32F68FF6F00465828 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F2B810DE2F68FF6F00465828 /* ontime remote Watch App */;
+			targetProxy = F2B810F22F68FF6F00465828 /* PBXContainerItemProxy */;
+		};
+		F2B810FD2F68FF6F00465828 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = F2B810DE2F68FF6F00465828 /* ontime remote Watch App */;
+			targetProxy = F2B810FC2F68FF6F00465828 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		F2B811032F68FF6F00465828 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+			};
+			name = Debug;
+		};
+		F2B811042F68FF6F00465828 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+			};
+			name = Release;
+		};
+		F2B811062F68FF6F00465828 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"ontime remote Watch App/Preview Content\"";
+				DEVELOPMENT_TEAM = MHQVK3SZ87;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "ontime remote";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "cam.slipp.ontime-remote";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "cam.slipp.ontime-remote.watchkitapp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 11.2;
+			};
+			name = Debug;
+		};
+		F2B811072F68FF6F00465828 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"ontime remote Watch App/Preview Content\"";
+				DEVELOPMENT_TEAM = MHQVK3SZ87;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "ontime remote";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown";
+				INFOPLIST_KEY_WKCompanionAppBundleIdentifier = "cam.slipp.ontime-remote";
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "cam.slipp.ontime-remote.watchkitapp";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 11.2;
+			};
+			name = Release;
+		};
+		F2B8110A2F68FF6F00465828 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"ontime remote/Preview Content\"";
+				DEVELOPMENT_TEAM = MHQVK3SZ87;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "ontime remote";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "cam.slipp.ontime-remote";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		F2B8110B2F68FF6F00465828 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_ASSET_PATHS = "\"ontime remote/Preview Content\"";
+				DEVELOPMENT_TEAM = MHQVK3SZ87;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_KEY_CFBundleDisplayName = "ontime remote";
+				INFOPLIST_KEY_UIApplicationSceneManifest_Generation = YES;
+				INFOPLIST_KEY_UIApplicationSupportsIndirectInputEvents = YES;
+				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationPortraitUpsideDown UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "cam.slipp.ontime-remote";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		F2B8110D2F68FF6F00465828 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MHQVK3SZ87;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "cam.slipp.ontime-remoteTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ontime remote.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ontime remote";
+			};
+			name = Debug;
+		};
+		F2B8110E2F68FF6F00465828 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MHQVK3SZ87;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "cam.slipp.ontime-remoteTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ontime remote.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ontime remote";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		F2B811102F68FF6F00465828 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MHQVK3SZ87;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "cam.slipp.ontime-remoteUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "ontime remote";
+			};
+			name = Debug;
+		};
+		F2B811112F68FF6F00465828 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MHQVK3SZ87;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 18.2;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "cam.slipp.ontime-remoteUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_TARGET_NAME = "ontime remote";
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		F2B811132F68FF6F00465828 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MHQVK3SZ87;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "cam.slipp.ontime-remote-Watch-AppTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ontime remote Watch App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ontime remote Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 11.2;
+			};
+			name = Debug;
+		};
+		F2B811142F68FF6F00465828 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MHQVK3SZ87;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "cam.slipp.ontime-remote-Watch-AppTests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/ontime remote Watch App.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/ontime remote Watch App";
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 11.2;
+			};
+			name = Release;
+		};
+		F2B811162F68FF6F00465828 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MHQVK3SZ87;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "cam.slipp.ontime-remote-Watch-AppUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = "ontime remote Watch App";
+				WATCHOS_DEPLOYMENT_TARGET = 11.2;
+			};
+			name = Debug;
+		};
+		F2B811172F68FF6F00465828 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = MHQVK3SZ87;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "cam.slipp.ontime-remote-Watch-AppUITests";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = watchos;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = 4;
+				TEST_TARGET_NAME = "ontime remote Watch App";
+				VALIDATE_PRODUCT = YES;
+				WATCHOS_DEPLOYMENT_TARGET = 11.2;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		F2B810B42F68FF6C00465828 /* Build configuration list for PBXProject "ontime remote" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F2B811032F68FF6F00465828 /* Debug */,
+				F2B811042F68FF6F00465828 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F2B811052F68FF6F00465828 /* Build configuration list for PBXNativeTarget "ontime remote Watch App" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F2B811062F68FF6F00465828 /* Debug */,
+				F2B811072F68FF6F00465828 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F2B811092F68FF6F00465828 /* Build configuration list for PBXNativeTarget "ontime remote" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F2B8110A2F68FF6F00465828 /* Debug */,
+				F2B8110B2F68FF6F00465828 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F2B8110C2F68FF6F00465828 /* Build configuration list for PBXNativeTarget "ontime remoteTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F2B8110D2F68FF6F00465828 /* Debug */,
+				F2B8110E2F68FF6F00465828 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F2B8110F2F68FF6F00465828 /* Build configuration list for PBXNativeTarget "ontime remoteUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F2B811102F68FF6F00465828 /* Debug */,
+				F2B811112F68FF6F00465828 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F2B811122F68FF6F00465828 /* Build configuration list for PBXNativeTarget "ontime remote Watch AppTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F2B811132F68FF6F00465828 /* Debug */,
+				F2B811142F68FF6F00465828 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		F2B811152F68FF6F00465828 /* Build configuration list for PBXNativeTarget "ontime remote Watch AppUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F2B811162F68FF6F00465828 /* Debug */,
+				F2B811172F68FF6F00465828 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F2B810B12F68FF6C00465828 /* Project object */;
+}
