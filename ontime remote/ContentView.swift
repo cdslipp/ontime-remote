@@ -13,26 +13,32 @@ struct ContentView: View {
 
     var body: some View {
         NavigationStack {
-            VStack(spacing: 24) {
+            ScrollView {
+                VStack(spacing: 16) {
 
-                // MARK: Connection Status Banner
-                statusBanner
+                    // MARK: Connection Status Banner
+                    statusBanner
 
-                // MARK: Timer Preview (so you can confirm it's working on phone too)
-                if let state = wsManager.timerState {
-                    timerPreview(state)
-                } else {
-                    placeholderTimer
+                    // MARK: Timer Preview
+                    if let snapshot = wsManager.timerSnapshot {
+                        timerPreview(snapshot)
+                    } else {
+                        placeholderTimer
+                    }
+
+                    // MARK: Event List
+                    if !wsManager.rundownEvents.isEmpty {
+                        EventListView(
+                            events: wsManager.rundownEvents,
+                            activeEventId: wsManager.selectedEventId
+                        )
+                    }
+
+                    // MARK: Watch status
+                    watchStatus
                 }
-
-                Spacer()
-
-                // MARK: Watch status
-                watchStatus
-
-                Spacer()
+                .padding()
             }
-            .padding()
             .navigationTitle("Ontime")
             .toolbar {
                 ToolbarItem(placement: .navigationBarTrailing) {
@@ -95,26 +101,90 @@ struct ContentView: View {
         }
     }
 
-    private func timerPreview(_ state: OntimeTimerState) -> some View {
-        VStack(spacing: 8) {
+    private func timerPreview(_ snapshot: TimerSnapshot) -> some View {
+        let state = snapshot.timerState
+        return VStack(spacing: 8) {
             if !wsManager.eventTitle.isEmpty {
                 Text(wsManager.eventTitle)
                     .font(.headline)
                     .foregroundStyle(.secondary)
             }
 
-            Text(formatTimer(state.current))
-                .font(.system(size: 64, weight: .thin, design: .monospaced))
-                .foregroundStyle(state.isOvertime ? .red : .primary)
+            // Interpolated timer
+            if state.playbackState == .playing || state.playbackState == .rolling {
+                TimelineView(.periodic(from: .now, by: 0.1)) { _ in
+                    Text(formatTimer(snapshot.interpolatedCurrent()))
+                        .font(.system(size: 64, weight: .thin, design: .monospaced))
+                        .foregroundStyle(interpolatedTimerColor(snapshot))
+                }
+            } else {
+                Text(formatTimer(state.current))
+                    .font(.system(size: 64, weight: .thin, design: .monospaced))
+                    .foregroundStyle(state.isOvertime ? .red : .primary)
+            }
 
             Text(state.playback?.uppercased() ?? "STOPPED")
                 .font(.caption)
                 .foregroundStyle(.secondary)
+
+            // Next event
+            if !wsManager.nextEventTitle.isEmpty {
+                Text("Next: \(wsManager.nextEventTitle)")
+                    .font(.caption)
+                    .foregroundStyle(.secondary)
+            }
+
+            // Controls
+            HStack(spacing: 12) {
+                Button {
+                    let isPlaying = state.playback == "play"
+                    wsManager.send(command: isPlaying ? .pause : .start)
+                } label: {
+                    Image(systemName: state.playback == "play" ? "pause.fill" : "play.fill")
+                        .font(.title2)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(state.playback == "play" ? .orange : .green)
+
+                Button {
+                    wsManager.send(command: .stop)
+                } label: {
+                    Image(systemName: "stop.fill")
+                        .font(.title2)
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.borderedProminent)
+                .tint(.red)
+            }
+
+            HStack(spacing: 12) {
+                Button {
+                    wsManager.send(command: .removeTime)
+                } label: {
+                    Text("-1m")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+
+                Button {
+                    wsManager.send(command: .addTime)
+                } label: {
+                    Text("+1m")
+                        .frame(maxWidth: .infinity)
+                }
+                .buttonStyle(.bordered)
+            }
         }
         .frame(maxWidth: .infinity)
         .padding()
         .background(Color(.secondarySystemBackground))
         .clipShape(RoundedRectangle(cornerRadius: 12))
+    }
+
+    private func interpolatedTimerColor(_ snapshot: TimerSnapshot) -> Color {
+        if let current = snapshot.interpolatedCurrent(), current < 0 { return .red }
+        return .primary
     }
 
     private var placeholderTimer: some View {
@@ -146,8 +216,8 @@ struct ContentView: View {
 
     private func setupBridge() {
         // Wire: WebSocket updates → Watch
-        wsManager.onStateUpdate = { state, title in
-            WatchBridge.shared.sendTimerState(state, eventTitle: title)
+        wsManager.onStateUpdate = { snapshot, title, nextTitle in
+            WatchBridge.shared.sendTimerSnapshot(snapshot, eventTitle: title, nextEventTitle: nextTitle)
         }
 
         // Wire: Watch commands → WebSocket

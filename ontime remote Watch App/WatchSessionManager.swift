@@ -12,10 +12,14 @@ class WatchSessionManager: NSObject, ObservableObject {
 
     // MARK: - Published State (drives the watch UI)
 
-    @Published var timerState: OntimeTimerState? = nil
+    @Published var timerSnapshot: TimerSnapshot? = nil
     @Published var eventTitle: String = ""
+    @Published var nextEventTitle: String = ""
     @Published var isPhoneConnected: Bool = false
     @Published var sessionReachable: Bool = false
+
+    /// Convenience accessor
+    var timerState: OntimeTimerState? { timerSnapshot?.timerState }
 
     // MARK: - Setup
 
@@ -34,10 +38,34 @@ class WatchSessionManager: NSObject, ObservableObject {
             return
         }
 
+        // Optimistic UI update so the watch feels responsive
+        applyOptimisticUpdate(for: command)
+
         let message: [String: Any] = [WCMessageKey.command: command.rawValue]
         WCSession.default.sendMessage(message, replyHandler: nil) { error in
             print("Watch sendMessage error: \(error)")
         }
+    }
+
+    /// Apply an immediate local state change so buttons feel instant.
+    /// The real server state will overwrite this shortly after.
+    private func applyOptimisticUpdate(for command: OntimeCommand) {
+        guard let snapshot = timerSnapshot else { return }
+        var state = snapshot.timerState
+        switch command {
+        case .start:      state.playback = "play"
+        case .pause:      state.playback = "pause"
+        case .stop:       state.playback = "stop"
+        case .addTime:    state.current = (state.current ?? 0) + 60_000
+        case .removeTime: state.current = (state.current ?? 0) - 60_000
+        default:          return
+        }
+        // Rebuild snapshot with updated state but preserve timing
+        timerSnapshot = TimerSnapshot(
+            timerState: state,
+            serverClock: snapshot.serverClock,
+            localReceiveTime: Date().timeIntervalSince1970 * 1000
+        )
     }
 
     // MARK: - Handle incoming context/message
@@ -51,9 +79,25 @@ class WatchSessionManager: NSObject, ObservableObject {
             eventTitle = titleRaw
         }
 
-        if let stateData = context[WCMessageKey.timerState] as? Data,
-           let state = try? JSONDecoder().decode(OntimeTimerState.self, from: stateData) {
-            timerState = state
+        if let nextTitleRaw = context[WCMessageKey.nextEventTitle] as? String {
+            nextEventTitle = nextTitleRaw
+        }
+
+        // Prefer TimerSnapshot (new format)
+        // Use phone's localReceiveTime directly — both devices have NTP-synced clocks,
+        // so preserving the phone's timestamp lets interpolation account for WC transit time.
+        if let snapshotData = context[WCMessageKey.timerSnapshot] as? Data,
+           let snapshot = try? JSONDecoder().decode(TimerSnapshot.self, from: snapshotData) {
+            timerSnapshot = snapshot
+        }
+        // Fallback to legacy OntimeTimerState
+        else if let stateData = context[WCMessageKey.timerState] as? Data,
+                let state = try? JSONDecoder().decode(OntimeTimerState.self, from: stateData) {
+            timerSnapshot = TimerSnapshot(
+                timerState: state,
+                serverClock: 0,
+                localReceiveTime: Date().timeIntervalSince1970 * 1000
+            )
         }
     }
 }
@@ -68,8 +112,6 @@ extension WatchSessionManager: WCSessionDelegate {
         Task { @MainActor in
             sessionReachable = session.isReachable
 
-            // Apply last-known context immediately on activation
-            // so the timer shows something even if phone isn't active
             let ctx = session.receivedApplicationContext
             if !ctx.isEmpty { applyContext(ctx) }
         }
@@ -81,7 +123,6 @@ extension WatchSessionManager: WCSessionDelegate {
         }
     }
 
-    // Real-time updates when both apps are foregrounded
     nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
         Task { @MainActor in
             applyContext(message)
@@ -97,7 +138,6 @@ extension WatchSessionManager: WCSessionDelegate {
         replyHandler([:])
     }
 
-    // Background / best-effort context updates
     nonisolated func session(_ session: WCSession,
                  didReceiveApplicationContext applicationContext: [String: Any]) {
         Task { @MainActor in

@@ -15,6 +15,13 @@ class WatchBridge: NSObject, WCSessionDelegate, ObservableObject {
 
     @Published var watchReachable: Bool = false
 
+    // Throttle state
+    private var lastSendTime: TimeInterval = 0
+    private var lastPlayback: String? = nil
+    private var pendingContext: [String: Any]? = nil
+    private var throttleTimer: Timer? = nil
+    private var lastContextTime: TimeInterval = 0
+
     // MARK: - Setup
 
     override init() {
@@ -25,33 +32,65 @@ class WatchBridge: NSObject, WCSessionDelegate, ObservableObject {
         session?.activate()
     }
 
-    // MARK: - Send timer state to watch
+    // MARK: - Send timer snapshot to watch (throttled)
 
-    /// Called by OntimeWSManager on every timer update.
-    /// Uses updateApplicationContext for continuous timer state (best-effort, no queue).
-    func sendTimerState(_ state: OntimeTimerState, eventTitle: String) {
+    private let sendInterval: TimeInterval = 0.250   // 4 Hz max for sendMessage
+    private let contextInterval: TimeInterval = 1.0   // 1 Hz max for updateApplicationContext
+
+    func sendTimerSnapshot(_ snapshot: TimerSnapshot, eventTitle: String, nextEventTitle: String) {
         guard let session, session.activationState == .activated else { return }
-
-        guard let encoded = try? JSONEncoder().encode(state) else { return }
+        guard let encoded = try? JSONEncoder().encode(snapshot) else { return }
 
         let context: [String: Any] = [
-            WCMessageKey.timerState:  encoded,
-            WCMessageKey.eventTitle:  eventTitle,
-            WCMessageKey.connected:   true
+            WCMessageKey.timerSnapshot: encoded,
+            WCMessageKey.eventTitle:    eventTitle,
+            WCMessageKey.nextEventTitle: nextEventTitle,
+            WCMessageKey.connected:     true
         ]
 
-        // updateApplicationContext: watch gets latest state when it wakes
-        do {
-            try session.updateApplicationContext(context)
-        } catch {
-            print("WatchBridge context error: \(error)")
+        let now = Date().timeIntervalSince1970
+        let playbackChanged = snapshot.timerState.playback != lastPlayback
+        lastPlayback = snapshot.timerState.playback
+
+        // Playback state changes (play/pause/stop) bypass the throttle
+        if playbackChanged || (now - lastSendTime) >= sendInterval {
+            sendToWatch(context, session: session)
+            lastSendTime = now
+            throttleTimer?.invalidate()
+            throttleTimer = nil
+            pendingContext = nil
+        } else {
+            // Stash for trailing-edge delivery
+            pendingContext = context
+            if throttleTimer == nil {
+                let remaining = sendInterval - (now - lastSendTime)
+                throttleTimer = Timer.scheduledTimer(withTimeInterval: remaining, repeats: false) { [weak self] _ in
+                    DispatchQueue.main.async { [weak self] in
+                        guard let self, let pending = self.pendingContext, let session = self.session else { return }
+                        self.sendToWatch(pending, session: session)
+                        self.lastSendTime = Date().timeIntervalSince1970
+                        self.pendingContext = nil
+                        self.throttleTimer = nil
+                    }
+                }
+            }
         }
 
-        // Also sendMessage when watch is actively open for real-time updates
-        if session.isReachable {
-            session.sendMessage(context, replyHandler: nil) { error in
-                print("WatchBridge sendMessage error: \(error)")
+        // updateApplicationContext at max 1 Hz (for cold-start / background delivery)
+        if (now - lastContextTime) >= contextInterval {
+            do {
+                try session.updateApplicationContext(context)
+            } catch {
+                print("WatchBridge context error: \(error)")
             }
+            lastContextTime = now
+        }
+    }
+
+    private func sendToWatch(_ context: [String: Any], session: WCSession) {
+        guard session.isReachable else { return }
+        session.sendMessage(context, replyHandler: nil) { error in
+            print("WatchBridge sendMessage error: \(error)")
         }
     }
 

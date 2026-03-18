@@ -9,12 +9,18 @@ class OntimeWSManager: ObservableObject {
 
     // MARK: - Published State
 
-    @Published var timerState: OntimeTimerState? = nil
+    @Published var timerSnapshot: TimerSnapshot? = nil
     @Published var connectionStatus: ConnectionStatus = .disconnected
     @Published var eventTitle: String = ""
+    @Published var nextEventTitle: String = ""
+    @Published var selectedEventId: String? = nil
+    @Published var rundownEvents: [RundownEntry] = []
     @Published var serverIP: String = "" {
         didSet { UserDefaults.standard.set(serverIP, forKey: "ontimeServerIP") }
     }
+
+    /// Convenience accessor for backward compatibility
+    var timerState: OntimeTimerState? { timerSnapshot?.timerState }
 
     // MARK: - Internal
 
@@ -22,8 +28,10 @@ class OntimeWSManager: ObservableObject {
     private var urlSession: URLSession = .shared
     private var reconnectTimer: Timer?
     private var pingTimer: Timer?
+    private var lastNumEvents: Int? = nil
+    private var hasFetchedRundown = false
 
-    var onStateUpdate: ((OntimeTimerState, String) -> Void)?  // callback → WatchBridge
+    var onStateUpdate: ((TimerSnapshot, String, String) -> Void)?  // callback → WatchBridge
 
     // MARK: - Init
 
@@ -47,11 +55,11 @@ class OntimeWSManager: ObservableObject {
 
         disconnect(reconnect: false)
         connectionStatus = .connecting
+        hasFetchedRundown = false
 
         webSocketTask = urlSession.webSocketTask(with: url)
         webSocketTask?.resume()
 
-        connectionStatus = .connected
         receiveMessages()
         startPing()
     }
@@ -76,6 +84,9 @@ class OntimeWSManager: ObservableObject {
 
                 switch result {
                 case .success(let message):
+                    if self.connectionStatus != .connected {
+                        self.connectionStatus = .connected
+                    }
                     self.handleMessage(message)
                     self.receiveMessages() // keep listening
 
@@ -101,16 +112,52 @@ class OntimeWSManager: ObservableObject {
 
         switch envelope.tag {
         case "runtime-data":
-            // Timer updates (full or partial)
-            if let timer = envelope.timerPayload(from: data) {
-                timerState = timer
-                onStateUpdate?(timer, eventTitle)
-            }
-            // Event title (present in full snapshots)
-            if let title = envelope.eventNowTitle(from: data) {
-                eventTitle = title
-                if let state = timerState {
-                    onStateUpdate?(state, title)
+            let localReceiveTime = Date().timeIntervalSince1970 * 1000
+
+            if let payload = try? JSONDecoder().decode(RuntimeDataMessage<RuntimePayload>.self, from: data).payload {
+                // Timer state → snapshot
+                if let timer = payload.timer {
+                    let clock = payload.clock ?? 0
+                    let snapshot = TimerSnapshot(
+                        timerState: timer,
+                        serverClock: clock,
+                        localReceiveTime: localReceiveTime
+                    )
+                    timerSnapshot = snapshot
+                }
+
+                // Current event title
+                if let title = payload.eventNow?.title {
+                    eventTitle = title
+                }
+
+                // Current event ID
+                if let id = payload.eventNow?.id {
+                    selectedEventId = id
+                }
+
+                // Next event title
+                if let title = payload.eventNext?.title {
+                    nextEventTitle = title
+                }
+
+                // Fetch rundown on first successful message
+                if !hasFetchedRundown {
+                    hasFetchedRundown = true
+                    Task { await self.fetchRundown() }
+                }
+
+                // Re-fetch rundown if numEvents changes
+                if let numEvents = payload.runtime?.numEvents {
+                    if let last = lastNumEvents, last != numEvents {
+                        Task { await self.fetchRundown() }
+                    }
+                    lastNumEvents = numEvents
+                }
+
+                // Single callback after all fields are updated
+                if let snapshot = timerSnapshot {
+                    onStateUpdate?(snapshot, eventTitle, nextEventTitle)
                 }
             }
 
@@ -119,14 +166,35 @@ class OntimeWSManager: ObservableObject {
         }
     }
 
+    // MARK: - Fetch Rundown via HTTP
+
+    func fetchRundown() async {
+        guard !serverIP.isEmpty else { return }
+        let urlString = "http://\(serverIP):4001/data/rundown"
+        guard let url = URL(string: urlString) else { return }
+
+        do {
+            let (data, _) = try await URLSession.shared.data(from: url)
+            let response = try JSONDecoder().decode(RundownResponse.self, from: data)
+            let events = response.order
+                .compactMap { id in response.rundown.first(where: { $0.id == id }) }
+                .filter { $0.type == "event" && $0.skip != true }
+            rundownEvents = events
+        } catch {
+            print("Rundown fetch error: \(error)")
+        }
+    }
+
     // MARK: - Send Commands
 
     func send(command: OntimeCommand) {
+        applyOptimisticUpdate(for: command)
+
         let payload: [String: Any]
 
         switch command {
         case .start:
-            payload = ["tag": "start"]
+            payload = ["tag": "start", "payload": ["next": true]]
         case .pause:
             payload = ["tag": "pause"]
         case .stop:
@@ -147,6 +215,26 @@ class OntimeWSManager: ObservableObject {
                 print("WS send error: \(error)")
             }
         }
+    }
+
+    // MARK: - Optimistic Updates
+
+    private func applyOptimisticUpdate(for command: OntimeCommand) {
+        guard let snapshot = timerSnapshot else { return }
+        var state = snapshot.timerState
+        switch command {
+        case .start:      state.playback = "play"
+        case .pause:      state.playback = "pause"
+        case .stop:       state.playback = "stop"
+        case .addTime:    state.current = (state.current ?? 0) + 60_000
+        case .removeTime: state.current = (state.current ?? 0) - 60_000
+        default:          return
+        }
+        timerSnapshot = TimerSnapshot(
+            timerState: state,
+            serverClock: snapshot.serverClock,
+            localReceiveTime: Date().timeIntervalSince1970 * 1000
+        )
     }
 
     // MARK: - Ping / Reconnect
@@ -197,7 +285,7 @@ enum ConnectionStatus: Equatable {
         }
     }
 
-    var color: String {  // for SwiftUI Color(named:) or use switch in view
+    var color: String {
         switch self {
         case .connected:     return "green"
         case .connecting,
@@ -211,21 +299,6 @@ enum ConnectionStatus: Equatable {
 
 private struct WSEnvelope: Decodable {
     let tag: String
-
-    func timerPayload(from data: Data) -> OntimeTimerState? {
-        // runtime-data payload may contain timer directly or nested
-        if let msg = try? JSONDecoder().decode(RuntimeDataMessage<RuntimePayload>.self, from: data) {
-            return msg.payload?.timer
-        }
-        return nil
-    }
-
-    func eventNowTitle(from data: Data) -> String? {
-        if let msg = try? JSONDecoder().decode(RuntimeDataMessage<RuntimePayload>.self, from: data) {
-            return msg.payload?.eventNow?.title
-        }
-        return nil
-    }
 }
 
 private struct RuntimeDataMessage<T: Decodable>: Decodable {
@@ -235,9 +308,24 @@ private struct RuntimeDataMessage<T: Decodable>: Decodable {
 
 private struct RuntimePayload: Decodable {
     let timer: OntimeTimerState?
-    let eventNow: EventNow?
+    let clock: Double?
+    let eventNow: EventInfo?
+    let eventNext: EventInfo?
+    let runtime: RuntimeInfo?
 }
 
-private struct EventNow: Decodable {
+private struct EventInfo: Decodable {
+    let id: String?
     let title: String?
+}
+
+private struct RuntimeInfo: Decodable {
+    let numEvents: Int?
+}
+
+// MARK: - Rundown HTTP Response
+
+private struct RundownResponse: Decodable {
+    let order: [String]
+    let rundown: [RundownEntry]
 }

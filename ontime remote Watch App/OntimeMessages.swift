@@ -6,14 +6,15 @@
 // Keep both copies in sync when making changes.
 
 import Foundation
+import SwiftUI
 
 // MARK: - Ontime Timer State (from WebSocket)
 
 struct OntimeTimerState: Codable {
-    let current: Double?        // running countdown in ms (nil when stopped)
+    var current: Double?        // running countdown in ms (nil when stopped)
     let duration: Double?       // event duration in ms
     let elapsed: Double?        // elapsed time in ms
-    let playback: String?       // "play" | "pause" | "armed" | "stop" | "roll"
+    var playback: String?       // "play" | "pause" | "armed" | "stop" | "roll"
     let startedAt: Double?
     let expectedFinish: Double?
     let finishedAt: Double?
@@ -43,13 +44,48 @@ enum PlaybackState: String {
     case rolling = "roll"
 }
 
+// MARK: - Timer Snapshot (wraps timer state with timing info for interpolation)
+
+struct TimerSnapshot: Codable {
+    let timerState: OntimeTimerState
+    let serverClock: Double       // server ms-from-midnight
+    let localReceiveTime: Double  // local Date().timeIntervalSince1970 * 1000
+
+    /// Returns the interpolated current value. When playing, accounts for time elapsed
+    /// since we received the snapshot so the countdown appears smooth.
+    func interpolatedCurrent() -> Double? {
+        guard let current = timerState.current else { return nil }
+        let playback = timerState.playbackState
+        guard playback == .playing || playback == .rolling else { return current }
+        let elapsed = Date().timeIntervalSince1970 * 1000 - localReceiveTime
+        return current - elapsed
+    }
+}
+
+// MARK: - Rundown Models
+
+struct RundownEntry: Codable, Identifiable {
+    let id: String
+    let type: String
+    let title: String
+    let timeStart: Double?
+    let timeEnd: Double?
+    let duration: Double?
+    let note: String?
+    let colour: String?
+    let cue: String?
+    let skip: Bool?
+}
+
 // MARK: - WatchConnectivity Message Keys
 
 enum WCMessageKey {
-    static let timerState   = "timerState"      // Data (encoded OntimeTimerState)
+    static let timerSnapshot = "timerSnapshot"  // Data (encoded TimerSnapshot)
+    static let timerState   = "timerState"      // Data (encoded OntimeTimerState) - legacy
     static let command      = "command"          // String command from watch → phone
     static let connected    = "connected"        // Bool: is phone connected to Ontime?
     static let eventTitle   = "eventTitle"       // String: current event name
+    static let nextEventTitle = "nextEventTitle" // String: next event name
 }
 
 // MARK: - Watch → Phone Commands
@@ -87,11 +123,48 @@ enum WSPayload: Decodable {
 func formatTimer(_ ms: Double?) -> String {
     guard let ms else { return "--:--" }
     let absMs = abs(ms)
-    let totalSeconds = Int(absMs / 1000)
+    let totalSeconds = Int(ceil(absMs / 1000))
     let minutes = totalSeconds / 60
     let seconds = totalSeconds % 60
     let prefix = ms < 0 ? "-" : ""
     return String(format: "%@%02d:%02d", prefix, minutes, seconds)
+}
+
+/// Format milliseconds-from-midnight to HH:MM
+func formatTimeOfDay(_ ms: Double?) -> String {
+    guard let ms else { return "--:--" }
+    let totalSeconds = Int(ms / 1000)
+    let hours = (totalSeconds / 3600) % 24
+    let minutes = (totalSeconds % 3600) / 60
+    return String(format: "%02d:%02d", hours, minutes)
+}
+
+/// Format milliseconds duration to H:MM or M:SS depending on magnitude
+func formatDuration(_ ms: Double?) -> String {
+    guard let ms else { return "" }
+    let totalSeconds = Int(ms / 1000)
+    if totalSeconds >= 3600 {
+        let hours = totalSeconds / 3600
+        let minutes = (totalSeconds % 3600) / 60
+        return String(format: "%d:%02d", hours, minutes)
+    }
+    let minutes = totalSeconds / 60
+    let seconds = totalSeconds % 60
+    return String(format: "%d:%02d", minutes, seconds)
+}
+
+// MARK: - Color from hex string
+
+extension Color {
+    init(hex: String) {
+        let hex = hex.trimmingCharacters(in: CharacterSet(charactersIn: "#"))
+        var rgb: UInt64 = 0
+        Scanner(string: hex).scanHexInt64(&rgb)
+        let r = Double((rgb >> 16) & 0xFF) / 255
+        let g = Double((rgb >> 8) & 0xFF) / 255
+        let b = Double(rgb & 0xFF) / 255
+        self.init(red: r, green: g, blue: b)
+    }
 }
 
 // Simple AnyCodable for flexible JSON decoding
